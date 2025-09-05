@@ -1,0 +1,110 @@
+% --- Language and Encoding ---
+\usepackage[T1]{fontenc}        % For proper font encoding, especially for Spanish characters
+\usepackage[spanish]{babel}     % For Spanish language support
+\usepackage{csquotes}           % Recommended for biblatex for proper quotation marks
+\usepackage{microtype}          % Improves typography by adjusting character protrusion and font expansion
+
+% --- Mathematics and Physics ---
+\usepackage{amsmath}            % Essential for advanced math environments (e.g., align, multline)
+\usepackage{amssymb}            % Provides additional math symbols (e.g., blackboard bold for R)
+\usepackage{amsfonts}           % For extended math fonts, like \mathbb for number sets
+\usepackage{amsthm}             % For theorem environments (proof, proposition, theorem, etc.)
+\usepackage{bm}                 % For bold math symbols, especially for vectors (alternative to \boldsymbol)
+\usepackage{physics}            % Comprehensive physics package (defines \vec, \vu, \bra, \ket, etc.)
+\usepackage{fontawesome}
+\usepackage{esvect}             % For \vv vector notation (alternative to physics's \vec)
+%\usepackage{pst-math}           % For trigonometric functions like \COS and \SIN within PSTricks
+\usepackage{fp}                 % For \MULTIPLY, \DIVIDE, etc.
+\usepackage{calculus}           % Assuming this provides specific calculus macros
+\newcommand{\ds}{\displaystyle}
+\newcommand{\bi}{\int}
+\usepackage{calculator}         % Assuming this provides calculation utilities
+%\newcommand{\ve}[1]{\mathbf{#1}}
+\usepackage{fancyvrb}           % For the Verbatim environment
+\usepackage{mathtools}           % For \la and \ra delimiters
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\ei}[1]{\mathbf{e}_{#1}}
+% --- Graphics and Images ---
+\usepackage{graphicx}           % For including images
+\usepackage{epstopdf}           % For converting .eps figures to .pdf on the fly with pdfLaTeX
+%\usepackage{auto-pst-pdf}       % Essential for compiling PSTricks graphics with pdfLaTeX.
+                                % Requires 'pdflatex -shell-escape yourfile.tex'
+%\usepackage{pst-coil,pstricks-add,pst-plot,pst-node,pst-3dplot} % Core PSTricks packages
+%\usepackage{pstricks}
+%\usepackage{pst-plot}     % If you use plotting functions
+%\usepackage{pst-node}     % If you use nodes
+%\usepackage{pst-3d}       % If you use 3D
+%\usepackage{pst-math}     % For math-related commands like `algebraic`
+%\usepackage{pst-coil} 
+% --- Color and Layout ---
+\usepackage{xcolor}             % For colored text and elements
+\definecolor{orcidlogocol}{HTML}{A6CE39}
+\usepackage{academicons}
+\usepackage{tcolorbox}          % For creating customizable colored boxes
+\tcbuselibrary{breakable,skins} % Libraries for tcolorbox (e.g., for boxes that can break across pages)
+\usepackage{multicol}           % For creating multi-column layouts
+% --- Floats and Captions ---
+\usepackage{float}              % Provides the [H] option for precise float placement
+\usepackage{placeins}           % Provides \FloatBarrier to prevent floats from crossing sections
+\usepackage{caption}            % For better caption control, including \captionof
+\usepackage{enumitem}           % For customizable list environments
+\usepackage{listings}
+\usepackage{bigints}
+
+% --- Bibliography and Indexing ---
+\usepackage[style=ieee]{biblatex} % For bibliography management
+\nocite{*}
+\addbibresource{Referencias/references.bib} % <--- UNCOMMENT AND REPLACE with your .bib file name
+\usepackage{makeidx}            % For creating an index
+
+% --- Hyperlinks ---
+\usepackage{hyperref}           % Should generally be loaded last
+\usepackage{subfiles}
+
+% --- Custom Commands for tcolorbox Styles ---
+% These commands define the *style presets* for tcolorboxes.
+% The actual \begin{tcolorbox} environment must be used within your document body.
+\newcommand{\ptc}{\tcbset{colback=gray!10!white,colframe=black!85!blue}\begin{tcolorbox}[breakable,enhanced,title=\bf Parametrizando el sólido]}
+\newcommand{\ptr}{\tcbset{colback=gray!10!white,colframe=black!85!blue}\begin{tcolorbox}[breakable,enhanced,title=\bf Parametrizando la región de Integración]}
+\newcommand{\tc}{\begin{tcolorbox}[breakable,enhanced,title=\bf Instrucción en {\tt Mathematica}]}
+\newcommand{\etc}{\end{tcolorbox}}
+
+% --- Custom Math Operators and Commands ---
+% Note: physics package defines many of these already. Use physics's definitions if preferred.
+\DeclareMathOperator{\arcsinh}{arcsinh}
+\DeclareMathOperator{\arccosh}{arccosh}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\arccoth}{arccoth}
+\DeclareMathOperator{\arcsech}{arcsech}
+\DeclareMathOperator{\arccsch}{arccsch}
+\DeclareMathOperator{\rot}{rot} % For the "rot" operator (using DeclareMathOperator for proper spacing)
+
+% Custom commands for drawing/formatting
+\newcommand{\cn}[3]{\pscircle(#1,#2){5pt}\rput(#1,#2){$#3$}}
+\newcommand{\fig}{\begin{figure}}
+\newcommand{\ef}[1]{\caption{#1}\end{figure}}
+
+% Vector notation - using \vv from esvect, and bold i,j,k for consistency
+\newcommand{\ve}{\vv} % Define \ve as an alias for \vv from esvect
+\newcommand{\vi}{\mathbf{i}} % Bold i
+\newcommand{\vj}{\mathbf{j}} % Bold j
+\newcommand{\vk}{\mathbf{k}} % Bold k
+
+% Other mathematical abbreviations
+% \newcommand{\bi}{\bigintsss} % For large integral symbols (might need esint package if not working)
+
+%\newcommand{\mc}[1]{\begin{multicols}{#1}} % Shortcut for multicolumn environment
+%\newcommand{\emc}{\end{multicols}} % End shortcut
+
+% --- Theorem Environments ---
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{prop}{Proposición}[section]
+\newtheorem{defi}{Definición}[section]
+\newtheorem{ejer}{Ejercicio}[section]
+\newtheorem{ejemplo}{Ejemplo}[section]
+
+% --- Redefining Proof Name (for Spanish) ---
+\renewcommand{\proofname}{Demostración}
+
+\makeindex % Command to enable index generation
